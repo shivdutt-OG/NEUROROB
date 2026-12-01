@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling for the entire app. Disabled when the user prefers
+   reduced motion so the page jumps instantly for those users. */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212;
+    color: #FFFFFF;
+    /* Grid background is now rendered by a fixed <div> in App.jsx
+       so it lives on its own GPU layer and doesn't repaint on scroll. */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* h1, h2, h3, h4, h5, h6 {
+     Font family is set per-heading via Tailwind utility classes
+     (e.g. font-poppins, font-orbitron). No global default to avoid
+     overriding intentional overrides like the Hero's font-orbitron. 
+  } */
+
+  /* Premium selection color */
+  ::selection {
+    background: rgba(255, 122, 0, 0.3);
+    color: #FFFFFF;
+  }
+
+  /* Smooth focus rings */
+  *:focus-visible {
+    outline: 2px solid #FF7A00;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Honor the user's reduced-motion preference globally:
+   - jump scroll instead of animated
+   - kill the fixed-look motion blur
+   (Component-level framer-motion respects this automatically.) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card-bg/70 backdrop-blur-md border border-border-color shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  
+  .liquid-glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+  
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 122, 0, 0.4);
+  }
+  
+  .glow-orange-hover:hover {
+    box-shadow: 0 0 25px rgba(255, 149, 0, 0.6);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 122, 0, 0.5);
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    animation: fadeSlideIn 0.4s ease-out;
+  }
+}
+
+@keyframes blinkDot {
+  0%, 100% {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    background-color: #FF7A00;
+    box-shadow: 0 0 8px rgba(255, 122, 0, 0.7);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2E2E;
+  border-radius: 5px;
+  border: 2px solid #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A00;
+}
+
+/* Hide scrollbar utility for specific areas */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
